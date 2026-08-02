@@ -27,12 +27,6 @@ Finnhub API 기반 미국 주식 정보 대시보드입니다.
   <img src="docs/images/dashboard-desktop.png" alt="React Stock 데스크톱 대시보드" width="100%">
 </p>
 
-### 모바일
-
-<p align="center">
-  <img src="docs/images/dashboard-mobile.png" alt="React Stock 모바일 대시보드" width="390">
-</p>
-
 ## 시스템 아키텍처
 
 <p align="center">
