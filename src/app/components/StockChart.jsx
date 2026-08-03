@@ -5,7 +5,6 @@ import {
   CartesianGrid,
   Line,
   LineChart,
-  ReferenceDot,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -14,9 +13,9 @@ import {
 } from 'recharts'
 
 const ranges = [
-  { value: '5S', label: '5초', description: '최근 5초 · 주기적 조회' },
-  { value: '30S', label: '30초', description: '최근 30초 · 주기적 조회' },
-  { value: '1MIN', label: '1분', description: '최근 1분 · 주기적 조회' },
+  { value: '5S', label: '5초', description: '최근 5초 · 실시간 체결' },
+  { value: '30S', label: '30초', description: '최근 30초 · 실시간 체결' },
+  { value: '1MIN', label: '1분', description: '최근 1분 · 실시간 체결' },
   { value: '1D', label: '1일', description: '1일 · 5분 간격' },
   { value: '1W', label: '1주', description: '1주 · 1시간 간격' },
   { value: '1M', label: '1개월', description: '1개월 · 일별 종가' },
@@ -150,7 +149,7 @@ export default function StockChart({
   return (
     <div className='chart-container'>
       <div className='chart-controls'>
-        <div className='stream-mode' aria-label='시세 데이터 모드 선택'>
+        <div className='stream-mode' aria-label='실시간 데이터 모드 선택'>
           <button
             type='button'
             className={streamMode === 'stock' ? 'active' : ''}
@@ -190,13 +189,13 @@ export default function StockChart({
         <span>
           {realtimeWindows[range]
             ? streamMode === 'demo'
-              ? hasStreamData ? 'BTC 시세 반영 중' : 'BTC 시세 조회 대기'
-              : hasStreamData ? `${symbol} 시세 반영 중` : '미국 시장 휴장 또는 조회 대기'
+              ? hasStreamData ? 'BTC 실시간 체결 반영 중' : 'BTC 체결가 수신 대기'
+              : hasStreamData ? `${symbol} 실제 체결가 반영 중` : '미국 시장 휴장 또는 체결 대기'
             : range !== '1D'
             ? '기간별 종가 조회'
             : streamMode === 'demo'
-            ? hasStreamData ? 'BTC 변동률을 주가에 반영 중' : 'BTC 시세 조회 대기'
-            : hasStreamData ? `${symbol} 시세 반영 중` : '미국 시장 휴장 또는 조회 대기'}
+            ? hasStreamData ? 'BTC 변동률을 주가에 반영 중' : 'BTC 체결가 수신 대기'
+            : hasStreamData ? `${symbol} 실제 체결가 반영 중` : '미국 시장 휴장 또는 체결 대기'}
         </span>
       </div>
 
@@ -222,14 +221,6 @@ export default function StockChart({
             <YAxis orientation='right' domain={['dataMin - 1', 'dataMax + 1']} tick={{ fill: '#666', fontSize: 11 }} width={58} />
             <Tooltip content={<ChartTooltip firstPrice={firstPrice} />} />
             <ReferenceLine y={firstPrice} stroke='#888' strokeDasharray='4 4' />
-            <ReferenceDot
-              x={chartData.at(-1)?.time}
-              y={lastPrice}
-              r={4}
-              fill={rising ? '#1769aa' : '#c43b3b'}
-              stroke='#ffffff'
-              label={{ value: '현재', position: 'top', fill: '#666', fontSize: 10 }}
-            />
             <Line
               type='monotone'
               dataKey='price'

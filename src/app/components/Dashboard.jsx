@@ -8,18 +8,20 @@ import StockChart from './StockChart'
 import StockInfo from './StockInfo'
 import StockSearch from './StockSearch'
 import WatchlistPanel from './WatchlistPanel'
-import useStockPolling from '../hooks/useStockPolling'
+import useFinnhubSocket from '../hooks/useFinnhubSocket'
+import { marketStocks } from '../lib/market'
 
 const LazyNewsFeed = lazy(() => import('./NewsFeed'))
 const CRYPTO_DEMO_SYMBOL = 'BINANCE:BTCUSDT'
 
 export default function Dashboard({ initialStock }) {
   const [selectedStock, setSelectedStock] = useState(initialStock)
-  const pollingSymbols = useMemo(
-    () => [selectedStock.symbol, CRYPTO_DEMO_SYMBOL],
-    [selectedStock.symbol]
-  )
-  const quotes = useStockPolling(pollingSymbols)
+  const streamSymbols = useMemo(() => [
+    ...marketStocks.slice(0, 8).map((stock) => stock.symbol),
+    selectedStock.symbol,
+    CRYPTO_DEMO_SYMBOL,
+  ], [selectedStock.symbol])
+  const stream = useFinnhubSocket(streamSymbols)
 
   const handleSelectStock = (stock) => {
     const normalizedStock = {
@@ -43,7 +45,7 @@ export default function Dashboard({ initialStock }) {
       <MarketTicker
         activeSymbol={selectedStock.symbol}
         onSelectStock={handleSelectStock}
-        trades={quotes.trades}
+        trades={stream.trades}
       />
 
       <div className='dashboard-layout'>
@@ -52,14 +54,15 @@ export default function Dashboard({ initialStock }) {
 
           <section className='panel chart-panel'>
             <div className='panel-heading'>
-              <h2>주가 차트</h2>
+              <h2>실시간 주가 차트</h2>
             </div>
             <StockChart
               key={selectedStock.symbol}
               symbol={selectedStock.symbol}
               price={selectedStock.price}
-              stockHistory={quotes.history[selectedStock.symbol] || []}
-              demoHistory={quotes.history[CRYPTO_DEMO_SYMBOL] || []}
+              socketStatus={stream.status}
+              stockHistory={stream.history[selectedStock.symbol] || []}
+              demoHistory={stream.history[CRYPTO_DEMO_SYMBOL] || []}
             />
           </section>
 
