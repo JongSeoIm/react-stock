@@ -12,7 +12,8 @@ Finnhub API 기반 미국 주식 정보 대시보드입니다.
 
 - 기업명·티커 기반 종목 검색과 350ms 디바운스
 - 선택 종목의 현재가, 등락률, 기업 정보 조회
-- 5초 간격 시세 갱신과 기간별 가격 차트
+- WebSocket 기반 주요 종목 실시간 체결가 전광판
+- 실시간 체결 기록과 기간별 데이터를 구분한 가격 차트
 - BTC 변동률을 활용한 차트 시연 모드
 - 기업 뉴스, 전문가 투자의견, 최근 실적 조회
 - Zustand 기반 관심 종목 관리와 브라우저 저장
@@ -36,8 +37,9 @@ Finnhub API 기반 미국 주식 정보 대시보드입니다.
 1. React 클라이언트가 종목 검색이나 데이터 조회를 요청합니다.
 2. Next.js API Route가 서버 환경변수에서 Finnhub API 키를 읽습니다.
 3. 서버가 Finnhub API를 호출하고 필요한 데이터만 클라이언트에 반환합니다.
-4. 선택 종목과 BTC 시세는 5초 간격으로 서버 API를 통해 갱신합니다.
-5. 관심 종목은 Zustand persist를 통해 브라우저 Local Storage에 저장합니다.
+4. Finnhub WebSocket 연결 하나에서 선택 종목과 주요 종목, BTC 체결가를 구독합니다.
+5. 수신한 체결가는 전광판과 단기 차트에 전달하며, 종목 변경이나 컴포넌트 해제 시 구독과 연결을 정리합니다.
+6. 관심 종목은 Zustand persist를 통해 브라우저 Local Storage에 저장합니다.
 
 ## API 구성
 
@@ -53,8 +55,9 @@ Finnhub API 기반 미국 주식 정보 대시보드입니다.
 
 ## API 키 보호
 
-- Finnhub 키는 서버 전용 `FINNHUB_API_KEY`로만 사용합니다.
-- 브라우저 코드와 API 응답에는 키를 포함하지 않습니다.
+- REST API 요청은 서버 전용 `FINNHUB_API_KEY`를 사용합니다.
+- WebSocket 연결은 Finnhub 정책에 따라 브라우저 환경변수 `NEXT_PUBLIC_FINNHUB_API_KEY`를 사용합니다.
+- 공개 배포 환경에서는 WebSocket 키의 호출 한도와 도메인 정책을 별도로 관리해야 합니다.
 - `.env.local`과 모든 환경변수 파일은 Git에서 제외합니다.
 - 공개된 `.env.example`에는 변수명과 예시 값만 제공합니다.
 
@@ -66,7 +69,7 @@ Finnhub API 기반 미국 주식 정보 대시보드입니다.
 | Visualization | Recharts |
 | State | Zustand, Local Storage |
 | Styling | CSS, Responsive Web |
-| Data | Finnhub REST API |
+| Data | Finnhub REST API, WebSocket |
 | Quality | ESLint, Next.js Production Build |
 
 ## 프로젝트 구조
@@ -77,7 +80,7 @@ React_Stock/
 ├── src/app/
 │   ├── api/                    # Finnhub 서버 API Routes
 │   ├── components/             # 대시보드 UI 컴포넌트
-│   ├── hooks/                  # 검색·조회·hydration Hooks
+│   ├── hooks/                  # 검색·조회·WebSocket·hydration Hooks
 │   ├── lib/                    # Finnhub 요청 및 시장 기본값
 │   ├── store/                  # Zustand 관심 종목 상태
 │   ├── globals.css
@@ -102,6 +105,7 @@ npm ci
 
 ```env
 FINNHUB_API_KEY=your_finnhub_api_key
+NEXT_PUBLIC_FINNHUB_API_KEY=your_finnhub_api_key
 ```
 
 API 키는 [Finnhub](https://finnhub.io/)에서 발급받을 수 있습니다.
