@@ -12,7 +12,9 @@
 
 React Stock은 미국 주식 종목의 시세와 기업 정보를 빠르게 살펴보기 위해 만든 개인 대시보드입니다. Finnhub 데이터를 Next.js 서버 API Route로 조회하고, 관심 종목은 브라우저 Local Storage에 저장합니다.
 
-![React Stock 데스크톱 대시보드](docs/images/dashboard-desktop.png)
+<p align="center">
+  <img src="docs/images/dashboard-desktop.png" alt="React Stock 데스크톱 대시보드" width="80%">
+</p>
 
 ### 주요 기능
 
@@ -46,7 +48,7 @@ npm run dev
 ### 프로젝트 구조
 
 ```text
-React_Stock/
+react-stock/
 ├── docs/images/          # README용 실제 대시보드 화면
 ├── src/app/api/          # Finnhub 서버 API Routes
 ├── src/app/components/   # 대시보드 UI 컴포넌트
@@ -73,3 +75,7 @@ npm run build
 - `.env.local`과 실제 키는 Git에 포함하지 않습니다. 공개 배포 전에는 Finnhub 키의 사용 조건과 노출 위험을 확인하고, 비밀 키가 필요한 연결은 서버 프록시로 분리해야 합니다.
 - Finnhub 응답 지연 또는 오류 시 일부 화면은 예시 뉴스·실적·투자의견 또는 차트 데이터를 표시하고 화면 안에 예시 데이터임을 알립니다.
 - 이 프로젝트는 종목 정보 확인용이며 투자 판단, 금융 자문이나 수익을 보장하지 않습니다.
+
+### 이후 발전
+
+같은 주제를 팀 프로젝트 [k-fincheck](https://github.com/JongSeoIm/k-fincheck)에서 국내 주식 대상으로 다시 설계해, KIS 실시간 체결(Kafka)과 공시 기반 AI 대화로 확장했습니다.
