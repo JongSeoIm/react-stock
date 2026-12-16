@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 'use client'
 
 import useHydrated from '@/app/hooks/useHydrated'

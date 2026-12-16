@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 

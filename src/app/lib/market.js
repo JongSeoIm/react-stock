@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 export const marketStocks = [
     { symbol: 'AAPL', name: 'Apple Inc.', price: 213.25, change: 1.24 },
     { symbol: 'MSFT', name: 'Microsoft', price: 508.32, change: -0.52 },

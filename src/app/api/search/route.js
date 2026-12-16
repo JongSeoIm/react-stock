@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 import { searchStocks } from '@/app/lib/finnhub'
 import { marketStocks } from '@/app/lib/market'
 

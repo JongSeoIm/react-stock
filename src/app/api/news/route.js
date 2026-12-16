@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 import { getCompanyNews } from '@/app/lib/finnhub'
 
 function formatDate(date) {

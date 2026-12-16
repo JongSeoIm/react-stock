@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 import 'server-only'
 
 const FINNHUB_URL = 'https://finnhub.io/api/v1'

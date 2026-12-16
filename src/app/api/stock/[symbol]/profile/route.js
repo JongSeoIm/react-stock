@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 import { getCompanyProfile } from '@/app/lib/finnhub'
 
 export async function GET(_request, { params }) {

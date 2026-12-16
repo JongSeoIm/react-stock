@@ -1,3 +1,4 @@
+// Copyright (c) 2026 JongSeoIm. All rights reserved.
 import { getStockCandles, getStockQuote } from '@/app/lib/finnhub'
 
 const rangeConfig = {
