@@ -78,8 +78,8 @@ npm run build
 
 ### 이후 발전
 
-같은 주제를 팀 프로젝트 [k-fincheck](https://github.com/JongSeoIm/k-fincheck)에서 국내 주식 대상으로 다시 설계해, KIS 실시간 체결(Kafka)과 공시 기반 AI 대화로 확장했습니다.
+같은 주제를 팀 프로젝트 [k-fincheck](https://github.com/Lahmless/k-fincheck)에서 국내 주식 대상으로 다시 설계해, KIS 실시간 체결(Kafka)과 공시 기반 AI 대화로 확장했습니다.
 
 ---
 
-© 2026 JongSeoIm. All rights reserved. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
+© 2026 Jong Seo Im. All rights reserved. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 JongSeoIm. All rights reserved.
+// Copyright (c) 2026 Jong Seo Im. All rights reserved.
 import { getRecommendationTrends } from '@/app/lib/finnhub'
 
 export async function GET(_request, { params }) {
